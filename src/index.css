@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --so-bg: #0b1220;
+    --so-panel: #111a2c;
+    --so-panel-2: #16203a;
+    --so-border: #23304d;
+    --so-text: #e6ecf7;
+    --so-muted: #8fa1c0;
+    --so-accent: #38bdf8;
+    --so-blue: #3b82f6;
+    --so-violet: #8b7cf6;
+    --so-green: #34d399;
+    --so-amber: #fbbf24;
+    --so-red: #f87171;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--so-bg);
+    color: var(--so-text);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #23304d; border-radius: 8px; border: 2px solid var(--so-bg); }
+  ::-webkit-scrollbar-thumb:hover { background: #31426b; }
+}
+
+@layer components {
+  .so-card {
+    @apply rounded-xl border border-[#23304d] bg-[#111a2c];
+  }
+  .so-card-hover {
+    @apply transition-colors hover:border-[#31426b] cursor-pointer;
+  }
+  .so-input {
+    @apply w-full rounded-lg border border-[#23304d] bg-[#0b1220] px-3 py-2 text-sm text-[#e6ecf7] placeholder-[#5b6b8c] outline-none transition-colors focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8]/40;
+  }
+  .so-label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-[#8fa1c0];
+  }
+  .so-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .so-btn-primary {
+    @apply so-btn bg-[#0ea5e9] text-white hover:bg-[#38bdf8] active:bg-[#0284c7];
+  }
+  .so-btn-ghost {
+    @apply so-btn border border-[#23304d] bg-transparent text-[#c7d2e8] hover:border-[#31426b] hover:bg-[#16203a];
+  }
+  .so-btn-danger {
+    @apply so-btn border border-[#7f1d1d]/60 bg-[#7f1d1d]/30 text-[#fca5a5] hover:bg-[#7f1d1d]/50;
+  }
+  .so-btn-sm {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+  .so-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium;
+  }
+  .so-section-title {
+    @apply text-sm font-semibold uppercase tracking-wider text-[#8fa1c0];
+  }
+  .so-code {
+    @apply rounded-lg border border-[#23304d] bg-[#0a101e] p-3 font-mono text-xs leading-relaxed text-[#c9d6ee] overflow-x-auto whitespace-pre-wrap;
+  }
+  .so-link {
+    @apply text-[#38bdf8] hover:text-[#7dd3fc] transition-colors;
+  }
+  .so-skeleton {
+    @apply animate-pulse rounded-lg bg-[#16203a];
+  }
+}
+
+@keyframes so-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.so-fade-in { animation: so-fade-in 0.25s ease-out; }
+
+@keyframes so-spin { to { transform: rotate(360deg); } }
+.so-spin { animation: so-spin 0.9s linear infinite; }
+
+.react-flow__attribution { display: none; }

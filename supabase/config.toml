@@ -1,0 +1,6 @@
+project_id = "sentinelops-ai"
+
+[functions.ai-gateway]
+verify_jwt = false
+
+# (marker to force change detection)
