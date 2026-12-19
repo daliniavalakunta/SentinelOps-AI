@@ -27,3 +27,4 @@ dist-ssr
 !.env.sample
 node_modules/
 dist/
+supabase/.temp/
